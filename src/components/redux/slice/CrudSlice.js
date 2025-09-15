@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axiosInstance from "../../../api/axiosInstance/axiosInstance";
-import { addStreamEnd, editStreamEnd, loginEnd, regEnd, streamList } from "../../../api/api";
+import { addStreamEnd, editStreamEnd, loginEnd, logOutEnd, regEnd, streamList } from "../../../api/api";
 
 //registration user
 export const regUser = createAsyncThunk("crudOps/regUser", async (data)=>{
@@ -17,6 +17,7 @@ export const fetchLogin = createAsyncThunk(
     const res = await axiosInstance.post(loginEnd, loginData);
     console.log("Axios response for login check: ", res);
     sessionStorage.setItem("tokenValue", res.data.access_token);
+    sessionStorage.setItem("refresh_token",res.data.refresh_token)
     return res?.data;
   }
 );
@@ -54,6 +55,14 @@ export const updateStream = createAsyncThunk("crudOps/updateStream",
     console.log(res);
     return res?.data
     
+  }
+)
+//Log Out 
+export const logOut = createAsyncThunk("crudOps/logOut",
+  async(refresh_token)=>{
+    const res = await axiosInstance.post(logOutEnd,refresh_token)
+    console.log(res);
+    return res?.data
   }
 )
 const initial_value = {
@@ -161,6 +170,24 @@ export const CrudSlice = createSlice({
     });
 
     builder.addCase(updateStream.rejected, (state, action) => {
+      console.log("Action for rejected: ", action);
+      state.isLoading = false;
+      state.error = action.error.message;
+    });
+    //log Out 
+   
+       builder.addCase(logOut.pending, (state, action) => {
+      state.isLoading = true;
+      console.log(action);
+      
+    });
+    builder.addCase(logOut.fulfilled, (state, action) => {
+      console.log("Action for fulfilled: ", action);
+      state.isLoading = false;
+      state.error = null;
+    });
+
+    builder.addCase(logOut.rejected, (state, action) => {
       console.log("Action for rejected: ", action);
       state.isLoading = false;
       state.error = action.error.message;

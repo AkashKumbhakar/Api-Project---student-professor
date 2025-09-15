@@ -3,12 +3,13 @@ import React, { useEffect } from 'react'
 import { Button, Container, Row, Table } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { fetchStream } from './redux/slice/crudSlice';
+import { fetchStream, logOut } from './redux/slice/crudSlice';
 
 const Dashboard = () => {
    const { streams, isLoading, error } = useSelector((state) => state.posts);
     const navigate = useNavigate();
     const token = sessionStorage.getItem('tokenValue')
+    const refresh_token = sessionStorage.getItem('refresh_token')
     const userData = jwtDecode(token);
     const dispatch = useDispatch();
     //console.log("User Data",userData);
@@ -21,6 +22,7 @@ const Dashboard = () => {
       }, [token]);
     let handleLogOut = ()=>{
         sessionStorage.clear("tokenValue");
+        dispatch(logOut(refresh_token))
         navigate('/')
     }
      let editHandler=(id)=>{
