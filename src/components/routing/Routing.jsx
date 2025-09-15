@@ -5,7 +5,6 @@ import Registration from '../Registration'
 import Dashboard from '../Dashboard'
 import StreamAdd from '../StreamAdd'
 import StreamEdit from '../StreamEdit'
-import StreamDescUpdate from '../StreamDescUpdate'
 
 
 const Routing = () => {
@@ -17,7 +16,6 @@ const Routing = () => {
             <Route path='/dashboard' element={<Dashboard></Dashboard>}></Route>
             <Route path='/addStream' element={<StreamAdd></StreamAdd>}></Route>
             <Route path='/editStream/:id' element={<StreamEdit></StreamEdit>}></Route>
-            <Route path='/updateStream/:id' element={<StreamDescUpdate></StreamDescUpdate>}></Route>
         </Routes>
     </Router>
   )
